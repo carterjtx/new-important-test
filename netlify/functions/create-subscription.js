@@ -1,13 +1,12 @@
-const { getSupabaseAdmin, getStripe, getSiteUrl, setCors, getCreatorFromToken } = require('./utils/helpers');
+const { getSupabaseAdmin, getStripe, getSiteUrl, respond, handleOptions, getCreatorFromToken } = require('./utils/helpers');
 
-module.exports = async (req, res) => {
-  setCors(res);
-  if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+exports.handler = async (event) => {
+  if (event.httpMethod === 'OPTIONS') return handleOptions();
+  if (event.httpMethod !== 'POST') return respond(405, { error: 'Method not allowed' });
 
   try {
-    const user = await getCreatorFromToken(req);
-    if (!user) return res.status(401).json({ error: 'Unauthorized' });
+    const user = await getCreatorFromToken(event);
+    if (!user) return respond(401, { error: 'Unauthorized' });
 
     const supabase = getSupabaseAdmin();
     const { data: creator } = await supabase
@@ -16,15 +15,15 @@ module.exports = async (req, res) => {
       .eq('id', user.id)
       .single();
 
-    if (!creator) return res.status(404).json({ error: 'Creator not found' });
+    if (!creator) return respond(404, { error: 'Creator not found' });
 
     if (creator.plan === 'pro') {
-      return res.status(400).json({ error: 'Already on Pro plan' });
+      return respond(400, { error: 'Already on Pro plan' });
     }
 
     const stripe = getStripe();
     const priceId = process.env.STRIPE_PRO_PRICE_ID;
-    if (!priceId) return res.status(500).json({ error: 'Stripe Pro price not configured' });
+    if (!priceId) return respond(500, { error: 'Stripe Pro price not configured' });
 
     const session = await stripe.checkout.sessions.create({
       customer: creator.stripe_customer_id,
@@ -36,9 +35,9 @@ module.exports = async (req, res) => {
       metadata: { creator_id: user.id },
     });
 
-    return res.status(200).json({ url: session.url });
+    return respond(200, { url: session.url });
   } catch (err) {
     console.error('create-subscription error:', err);
-    return res.status(500).json({ error: 'Internal server error' });
+    return respond(500, { error: 'Internal server error' });
   }
 };
