@@ -1,14 +1,15 @@
-const { getSupabaseAdmin, respond, handleOptions } = require('./utils/helpers');
+const { getSupabaseAdmin, setCors } = require('./utils/helpers');
 
-exports.handler = async (event) => {
-  if (event.httpMethod === 'OPTIONS') return handleOptions();
-  if (event.httpMethod !== 'POST') return respond(405, { error: 'Method not allowed' });
+module.exports = async (req, res) => {
+  setCors(res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-    const { email, password } = JSON.parse(event.body);
+    const { email, password } = req.body;
 
     if (!email || !password) {
-      return respond(400, { error: 'Email and password are required' });
+      return res.status(400).json({ error: 'Email and password are required' });
     }
 
     const supabase = getSupabaseAdmin();
@@ -16,7 +17,7 @@ exports.handler = async (event) => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
     if (error) {
-      return respond(401, { error: 'Invalid email or password' });
+      return res.status(401).json({ error: 'Invalid email or password' });
     }
 
     const { data: creator } = await supabase
@@ -25,7 +26,7 @@ exports.handler = async (event) => {
       .eq('id', data.user.id)
       .single();
 
-    return respond(200, {
+    return res.status(200).json({
       session: {
         access_token: data.session.access_token,
         refresh_token: data.session.refresh_token,
@@ -36,6 +37,6 @@ exports.handler = async (event) => {
     });
   } catch (err) {
     console.error('auth-login error:', err);
-    return respond(500, { error: 'Internal server error' });
+    return res.status(500).json({ error: 'Internal server error' });
   }
 };

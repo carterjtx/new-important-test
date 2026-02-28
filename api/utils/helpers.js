@@ -19,31 +19,17 @@ function getStripe() {
 }
 
 function getSiteUrl() {
-  return process.env.SITE_URL || 'https://creatordrop.netlify.app';
+  return process.env.SITE_URL || process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000';
 }
 
-function corsHeaders() {
-  return {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-  };
+function setCors(res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
 }
 
-function respond(statusCode, body) {
-  return {
-    statusCode,
-    headers: { ...corsHeaders(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  };
-}
-
-function handleOptions() {
-  return { statusCode: 204, headers: corsHeaders(), body: '' };
-}
-
-async function getCreatorFromToken(event) {
-  const authHeader = event.headers.authorization || event.headers.Authorization;
+async function getCreatorFromToken(req) {
+  const authHeader = req.headers.authorization || req.headers.Authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return null;
   }
@@ -83,9 +69,7 @@ module.exports = {
   getSupabaseAdmin,
   getStripe,
   getSiteUrl,
-  corsHeaders,
-  respond,
-  handleOptions,
+  setCors,
   getCreatorFromToken,
   generateToken,
   slugify,

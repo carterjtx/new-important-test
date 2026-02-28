@@ -1,23 +1,24 @@
-const { getSupabaseAdmin, getStripe, respond, handleOptions, slugify } = require('./utils/helpers');
+const { getSupabaseAdmin, getStripe, setCors, slugify } = require('./utils/helpers');
 
-exports.handler = async (event) => {
-  if (event.httpMethod === 'OPTIONS') return handleOptions();
-  if (event.httpMethod !== 'POST') return respond(405, { error: 'Method not allowed' });
+module.exports = async (req, res) => {
+  setCors(res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-    const { email, password, username, display_name } = JSON.parse(event.body);
+    const { email, password, username, display_name } = req.body;
 
     if (!email || !password || !username || !display_name) {
-      return respond(400, { error: 'Missing required fields: email, password, username, display_name' });
+      return res.status(400).json({ error: 'Missing required fields: email, password, username, display_name' });
     }
 
     if (password.length < 8) {
-      return respond(400, { error: 'Password must be at least 8 characters' });
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
     }
 
     const slug = slugify(username);
     if (slug.length < 3) {
-      return respond(400, { error: 'Username must be at least 3 characters and URL-safe' });
+      return res.status(400).json({ error: 'Username must be at least 3 characters and URL-safe' });
     }
 
     const supabase = getSupabaseAdmin();
@@ -29,7 +30,7 @@ exports.handler = async (event) => {
       .single();
 
     if (existing) {
-      return respond(409, { error: 'Username already taken' });
+      return res.status(409).json({ error: 'Username already taken' });
     }
 
     const { data: authData, error: authError } = await supabase.auth.admin.createUser({
@@ -39,7 +40,7 @@ exports.handler = async (event) => {
     });
 
     if (authError) {
-      return respond(400, { error: authError.message });
+      return res.status(400).json({ error: authError.message });
     }
 
     const stripe = getStripe();
@@ -61,15 +62,15 @@ exports.handler = async (event) => {
     if (insertError) {
       await supabase.auth.admin.deleteUser(authData.user.id);
       await stripe.customers.del(customer.id);
-      return respond(500, { error: 'Failed to create creator profile: ' + insertError.message });
+      return res.status(500).json({ error: 'Failed to create creator profile: ' + insertError.message });
     }
 
-    return respond(201, {
+    return res.status(201).json({
       message: 'Account created. Please check your email to verify your account.',
       user: { id: authData.user.id, email, username: slug },
     });
   } catch (err) {
     console.error('auth-register error:', err);
-    return respond(500, { error: 'Internal server error' });
+    return res.status(500).json({ error: 'Internal server error' });
   }
 };
