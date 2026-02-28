@@ -1,0 +1,319 @@
+/* ============================================================
+   CreatorDrop — Storefront Themes
+   5 complete themes with distinct palettes, fonts, and layouts
+   ============================================================ */
+
+/* Theme: Minimal (Default) */
+.theme-minimal {
+  --sf-bg: #ffffff;
+  --sf-bg-secondary: #f8f9fa;
+  --sf-text: #2d3436;
+  --sf-text-secondary: #636e72;
+  --sf-accent: #6c5ce7;
+  --sf-accent-hover: #5a4bd1;
+  --sf-card-bg: #ffffff;
+  --sf-card-border: #e9ecef;
+  --sf-card-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  --sf-radius: 12px;
+  --sf-font: 'Inter', sans-serif;
+  --sf-font-display: 'Inter', sans-serif;
+  --sf-card-layout: vertical;
+}
+
+/* Theme: Bold */
+.theme-bold {
+  --sf-bg: #1a1a2e;
+  --sf-bg-secondary: #16213e;
+  --sf-text: #ffffff;
+  --sf-text-secondary: #a0a0b0;
+  --sf-accent: #e94560;
+  --sf-accent-hover: #d63851;
+  --sf-card-bg: #16213e;
+  --sf-card-border: #2a2a4a;
+  --sf-card-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  --sf-radius: 16px;
+  --sf-font: 'Inter', sans-serif;
+  --sf-font-display: 'Space Grotesk', sans-serif;
+  --sf-card-layout: vertical;
+}
+
+/* Theme: Sunset */
+.theme-sunset {
+  --sf-bg: #fff5f5;
+  --sf-bg-secondary: #ffe8e0;
+  --sf-text: #3d2c2c;
+  --sf-text-secondary: #7a6060;
+  --sf-accent: #e17055;
+  --sf-accent-hover: #d15a3f;
+  --sf-card-bg: #ffffff;
+  --sf-card-border: #f0d0c0;
+  --sf-card-shadow: 0 2px 12px rgba(225, 112, 85, 0.1);
+  --sf-radius: 20px;
+  --sf-font: 'Inter', sans-serif;
+  --sf-font-display: 'Space Grotesk', sans-serif;
+  --sf-card-layout: horizontal;
+}
+
+/* Theme: Night */
+.theme-night {
+  --sf-bg: #0f0f1a;
+  --sf-bg-secondary: #1a1a2e;
+  --sf-text: #e0e0e0;
+  --sf-text-secondary: #8888a0;
+  --sf-accent: #a29bfe;
+  --sf-accent-hover: #6c5ce7;
+  --sf-card-bg: #1a1a2e;
+  --sf-card-border: #2d2d44;
+  --sf-card-shadow: 0 4px 20px rgba(162, 155, 254, 0.08);
+  --sf-radius: 8px;
+  --sf-font: 'Inter', sans-serif;
+  --sf-font-display: 'Space Grotesk', sans-serif;
+  --sf-card-layout: vertical;
+}
+
+/* Theme: Forest */
+.theme-forest {
+  --sf-bg: #f0f7f0;
+  --sf-bg-secondary: #e0ede0;
+  --sf-text: #2d3a2d;
+  --sf-text-secondary: #5a6b5a;
+  --sf-accent: #27ae60;
+  --sf-accent-hover: #219a52;
+  --sf-card-bg: #ffffff;
+  --sf-card-border: #c8dcc8;
+  --sf-card-shadow: 0 2px 12px rgba(39, 174, 96, 0.08);
+  --sf-radius: 14px;
+  --sf-font: 'Inter', sans-serif;
+  --sf-font-display: 'Space Grotesk', sans-serif;
+  --sf-card-layout: vertical;
+}
+
+/* ============================================================
+   Storefront Base Styles (applied to all themes)
+   ============================================================ */
+
+.storefront {
+  min-height: 100vh;
+  background: var(--sf-bg);
+  color: var(--sf-text);
+  font-family: var(--sf-font);
+}
+
+.storefront-header {
+  text-align: center;
+  padding: 48px 24px 32px;
+  background: var(--sf-bg-secondary);
+}
+
+.storefront-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border: 3px solid var(--sf-accent);
+}
+
+.storefront-avatar-placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sf-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 16px;
+}
+
+.storefront-name {
+  font-family: var(--sf-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--sf-text);
+}
+
+.storefront-bio {
+  color: var(--sf-text-secondary);
+  max-width: 500px;
+  margin: 0 auto 24px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.storefront-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--sf-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--sf-radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.storefront-tip-btn:hover {
+  background: var(--sf-accent-hover);
+  transform: translateY(-1px);
+}
+
+.storefront-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.storefront-section-title {
+  font-family: var(--sf-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--sf-text);
+}
+
+/* Product Card */
+.sf-product-card {
+  background: var(--sf-card-bg);
+  border: 1px solid var(--sf-card-border);
+  border-radius: var(--sf-radius);
+  overflow: hidden;
+  box-shadow: var(--sf-card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+.sf-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  text-decoration: none;
+}
+
+.sf-product-card.horizontal {
+  flex-direction: row;
+}
+
+.sf-product-image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+
+.sf-product-card.horizontal .sf-product-image {
+  width: 200px;
+  aspect-ratio: auto;
+  min-height: 160px;
+}
+
+.sf-product-info {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sf-product-title {
+  font-family: var(--sf-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--sf-text);
+}
+
+.sf-product-desc {
+  font-size: 0.85rem;
+  color: var(--sf-text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.4;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sf-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sf-product-price {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--sf-accent);
+}
+
+.sf-buy-btn {
+  padding: 8px 20px;
+  background: var(--sf-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--sf-radius);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sf-buy-btn:hover { background: var(--sf-accent-hover); }
+
+/* Links Section */
+.storefront-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.sf-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--sf-card-bg);
+  border: 1px solid var(--sf-card-border);
+  border-radius: var(--sf-radius);
+  color: var(--sf-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.sf-link-btn:hover {
+  background: var(--sf-accent);
+  color: #fff;
+  border-color: var(--sf-accent);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Responsive storefront */
+@media (max-width: 768px) {
+  .sf-product-card.horizontal {
+    flex-direction: column;
+  }
+  .sf-product-card.horizontal .sf-product-image {
+    width: 100%;
+    aspect-ratio: 16/10;
+  }
+}
+
+@media (max-width: 375px) {
+  .storefront-header {
+    padding: 32px 16px 24px;
+  }
+  .storefront-body {
+    padding: 24px 16px 48px;
+  }
+  .storefront-name {
+    font-size: 1.5rem;
+  }
+}
